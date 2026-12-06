@@ -151,3 +151,6 @@ The scripts under `tools/` named `verify-*` run each of these.
 ## License
 
 Apache-2.0.
+## White paper
+
+See [WHITEPAPER.md](WHITEPAPER.md) for the architecture description, prior-art assessment, and benchmark plan.
