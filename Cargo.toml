@@ -1,0 +1,63 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/kernels", "crates/engine", "crates/bench", "crates/repack", "crates/cli", "crates/weight-formats"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+anyhow = "1.0.102"
+memmap2 = "0.9.10"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+base64 = "0.23.1"
+unicode-properties = "0.1.4"
+png = "0.17.16"
+jpeg-decoder = "0.3.2"
+clap = { version = "4.5.60", features = ["derive"] }
+cudarc = { version = "0.19.2", default-features = false, features = ["std", "cublas", "nvrtc", "dynamic-loading", "cuda-13010"] }
+
+[workspace.lints.rust]
+warnings = "deny"
+dead_code = "deny"
+unused = { level = "deny", priority = -1 }
+unreachable_code = "deny"
+unreachable_patterns = "deny"
+unused_must_use = "deny"
+deprecated = "deny"
+improper_ctypes = "deny"
+improper_ctypes_definitions = "deny"
+missing_abi = "deny"
+non_ascii_idents = "forbid"
+unexpected_cfgs = { level = "deny", check-cfg = ['cfg(kani)', 'cfg(miri)'] }
+future_incompatible = { level = "deny", priority = -1 }
+keyword_idents = { level = "deny", priority = -1 }
+macro_use_extern_crate = "deny"
+meta_variable_misuse = "deny"
+noop_method_call = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "deny", priority = -1 }
+perf = { level = "deny", priority = -1 }
+complexity = { level = "deny", priority = -1 }
+style = { level = "deny", priority = -1 }
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+mem_forget = "deny"
+empty_drop = "deny"
+fn_to_numeric_cast_any = "deny"
+large_stack_arrays = "deny"
+lossy_float_literal = "deny"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 32
+debug = false
+overflow-checks = true

@@ -1,0 +1,19 @@
+[package]
+name = "aks-repack"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "aks-repack"
+path = "src/main.rs"
+
+[dependencies]
+aks-core = { path = "../core" }
+anyhow.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+memmap2.workspace = true
+
+[lints]
+workspace = true

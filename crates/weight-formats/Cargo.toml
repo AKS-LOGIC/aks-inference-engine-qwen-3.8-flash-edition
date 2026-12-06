@@ -1,0 +1,50 @@
+[package]
+name = "aks-weight-formats"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "R5 weight-format registry: family descriptors, native-op selection, lossless-or-refuse UE8M0->E4M3 scale transcode, loader-side validation."
+
+# Deliberately ZERO dependencies (std only), and deliberately NOT using
+# `version.workspace = true`: the crate must be importable both from this workspace and
+# from rustgpu (a separate workspace), and it must build standalone before the root
+# Cargo.toml lists it as a member. Numeric primitives mirror the host codec authority
+# crates/core/src/scale_layout.rs; pulling aks-core here would drag serde/mmap/IO deps
+# into every kernel-side consumer.
+[dependencies]
+
+[lints.rust]
+warnings = "deny"
+dead_code = "deny"
+unused = { level = "deny", priority = -1 }
+unreachable_code = "deny"
+unreachable_patterns = "deny"
+unused_must_use = "deny"
+deprecated = "deny"
+improper_ctypes = "deny"
+improper_ctypes_definitions = "deny"
+missing_abi = "deny"
+non_ascii_idents = "forbid"
+unexpected_cfgs = { level = "deny", check-cfg = ['cfg(kani)', 'cfg(miri)'] }
+future_incompatible = { level = "deny", priority = -1 }
+keyword_idents = { level = "deny", priority = -1 }
+macro_use_extern_crate = "deny"
+meta_variable_misuse = "deny"
+noop_method_call = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "deny", priority = -1 }
+perf = { level = "deny", priority = -1 }
+complexity = { level = "deny", priority = -1 }
+style = { level = "deny", priority = -1 }
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+mem_forget = "deny"
+empty_drop = "deny"
+fn_to_numeric_cast_any = "deny"
+large_stack_arrays = "deny"
+lossy_float_literal = "deny"

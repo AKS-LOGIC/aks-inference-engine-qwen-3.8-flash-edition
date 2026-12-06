@@ -1,0 +1,78 @@
+[package]
+name = "aks-rustgpu"
+version = "0.1.0"
+edition = "2024"
+default-run = "aks-rustgpu"
+
+[workspace]
+
+[[bin]]
+name = "aks-rustgpu"
+path = "src/main.rs"
+
+[[bin]]
+name = "prove_smoke"
+path = "src/bin/prove_smoke.rs"
+
+[[bin]]
+name = "prove_hc_trunk"
+path = "src/bin/prove_hc_trunk.rs"
+
+[[bin]]
+name = "prove_moe_tma_ring"
+path = "src/bin/prove_moe_tma_ring.rs"
+
+[[bin]]
+name = "prove_qsa_sparse"
+path = "src/bin/prove_qsa_sparse.rs"
+
+[[bin]]
+name = "prove_dflash2_draft"
+path = "src/bin/prove_dflash2_draft.rs"
+
+[[bin]]
+name = "prove_gdn_stage"
+path = "src/bin/prove_gdn_stage.rs"
+
+[[bin]]
+name = "prove_qsa_prep_out"
+path = "src/bin/prove_qsa_prep_out.rs"
+
+[[bin]]
+name = "prove_moe_router_sh"
+path = "src/bin/prove_moe_router_sh.rs"
+
+[[bin]]
+name = "prove_ple_stage"
+path = "src/bin/prove_ple_stage.rs"
+
+[[bin]]
+name = "prove_sample_leaf"
+path = "src/bin/prove_sample_leaf.rs"
+
+[[bin]]
+name = "prove_fused_core"
+path = "src/bin/prove_fused_core.rs"
+
+[dependencies]
+cuda-device = { path = "../cuda-rust/cuda-oxide/crates/cuda-device" }
+cuda-host = { path = "../cuda-rust/cuda-oxide/crates/cuda-host" }
+cuda-core = { path = "../cuda-rust/cuda-core" }
+
+[lints.rust]
+warnings = "deny"
+dead_code = "deny"
+unused = { level = "deny", priority = -1 }
+unreachable_code = "deny"
+unreachable_patterns = "deny"
+unused_must_use = "deny"
+deprecated = "deny"
+non_ascii_idents = "forbid"
+future_incompatible = { level = "deny", priority = -1 }
+meta_variable_misuse = "deny"
+noop_method_call = "deny"
+
+[profile.release]
+opt-level = 3
+debug = false
+codegen-units = 1

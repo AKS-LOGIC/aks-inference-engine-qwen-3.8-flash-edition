@@ -1,0 +1,4 @@
+[env]
+RUSTC_BOOTSTRAP = "1"
+CUDA_TOOLKIT_PATH = "/opt/cuda"
+CUDA_HOME = "/opt/cuda"

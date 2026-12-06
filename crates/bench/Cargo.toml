@@ -1,0 +1,18 @@
+[package]
+name = "aks-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "aks-bench"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+aks-core = { path = "../core" }
+aks-engine = { path = "../engine" }
+
+[lints]
+workspace = true
